@@ -89,6 +89,7 @@ bool WzSerialportPlus::open()
     }
 
     bzero(&newtio, sizeof(newtio));
+    newtio.c_lflag = 0;
     newtio.c_cflag |= CLOCAL | CREAD;
     newtio.c_cflag &= ~CSIZE;
     /* databit init */
